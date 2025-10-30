@@ -8,8 +8,8 @@ export interface Tab {
   title: string
   content: string
   result?: QueryResult
-  isActive: boolean
-  isSaved: boolean
+  isDirty: boolean // true if there are unsaved changes
+  isInit: boolean // true if this is the init/setup tab
   createdAt: Date
 }
 

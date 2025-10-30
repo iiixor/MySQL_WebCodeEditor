@@ -69,8 +69,8 @@ function parseSingleTable(output: string): {
   const headerLine = lines[headerIndex]
   const columnNames = headerLine
     .split('|')
+    .slice(1, -1) // Remove first and last empty elements (lines start/end with |)
     .map((col) => col.trim())
-    .filter((col) => col.length > 0)
 
   if (columnNames.length === 0) {
     return null
@@ -90,8 +90,8 @@ function parseSingleTable(output: string): {
     if (line.includes('|')) {
       const values = line
         .split('|')
+        .slice(1, -1) // Remove first and last empty elements (lines start/end with |)
         .map((val) => val.trim())
-        .filter((val) => val.length > 0)
 
       if (values.length === columnNames.length) {
         const row: Record<string, unknown> = {}

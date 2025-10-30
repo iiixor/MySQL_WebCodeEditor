@@ -1,114 +1,114 @@
 .app {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  height: 100vh;
-  background-color: var(--color-bg);
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100vh;
+    background-color: var(--color-bg);
 }
 
 .app-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: var(--spacing-md) var(--spacing-lg);
-  background-color: var(--color-bg-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--spacing-md) var(--spacing-lg);
+    background-color: var(--color-bg-secondary);
 }
 
 .app-header h1 {
-  font-size: 16px;
-  font-weight: 500;
-  color: var(--color-text);
-  margin: 0;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--color-text);
+    margin: 0;
 }
 
 .header-actions {
-  display: flex;
-  gap: var(--spacing-sm);
+    display: flex;
+    gap: var(--spacing-sm);
 }
 
 .app-main {
-  flex: 1;
-  display: flex;
-  overflow: hidden;
-  background-color: var(--color-bg);
-  padding: var(--spacing-md);
+    flex: 1;
+    display: flex;
+    overflow: hidden;
+    background-color: var(--color-bg);
+    padding: var(--spacing-md);
 }
 
 /* Split view layout */
 .split-view {
-  display: flex;
-  gap: var(--spacing-md);
-  width: 100%;
-  height: 100%;
+    display: flex;
+    gap: var(--spacing-md);
+    width: 100%;
+    height: 100%;
 }
 
 .editor-section {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  min-height: 0;
-  background-color: var(--color-bg-secondary);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    background-color: var(--color-bg-secondary);
 }
 
 .results-section {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  min-height: 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
 }
 
 /* Button Styles - TUI-style, minimal hover effects */
 .btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 8px 16px;
-  font-size: 13px;
-  font-weight: 500;
-  font-family: var(--font-mono);
-  border: 1px solid var(--color-border);
-  background-color: var(--color-bg-tertiary);
-  color: var(--color-text);
-  cursor: pointer;
-  outline: none;
-  transition: filter 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 16px;
+    font-size: 13px;
+    font-weight: 500;
+    font-family: var(--font-mono);
+    border: 1px solid var(--color-border);
+    background-color: var(--color-bg-tertiary);
+    color: var(--color-text);
+    cursor: pointer;
+    outline: none;
+    transition: filter 0.15s ease;
 }
 
 .btn:hover {
-  filter: brightness(1.1);
+    filter: brightness(1.1);
 }
 
 .btn:active {
-  filter: brightness(0.95);
+    filter: brightness(0.95);
 }
 
 .btn-primary {
-  background-color: var(--color-text-secondary);
-  color: var(--color-bg);
-  border-color: var(--color-text-secondary);
+    background-color: var(--color-text);
+    color: var(--color-bg);
+    border-color: var(--color-text-secondary);
 }
 
 .btn-primary:hover {
-  filter: brightness(1.1);
+    background-color: var(--color-text-secondary);
 }
 
 .btn-primary:active {
-  filter: brightness(0.9);
+    filter: brightness(1.25);
 }
 
 .btn-secondary {
-  background-color: var(--color-bg-tertiary);
-  color: var(--color-text);
-  border-color: var(--color-border);
+    background-color: var(--color-bg-tertiary);
+    color: var(--color-text);
+    border-color: var(--color-border);
 }
 
 .btn-secondary:hover {
-  filter: brightness(1.1);
+    filter: brightness(1.1);
 }
 
 .btn:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
+    opacity: 0.4;
+    cursor: not-allowed;
 }

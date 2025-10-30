@@ -1,68 +1,69 @@
 .editor-container {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  background-color: var(--color-bg-secondary);
-  overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background-color: var(--color-bg-secondary);
+    overflow: hidden;
+    border: 1px solid var(--color-border);
 }
 
 .editor {
-  flex: 1;
-  overflow: auto;
-  min-height: 200px;
+    flex: 1;
+    overflow: auto;
+    min-height: 200px;
 }
 
 .editor .cm-editor {
-  height: 100%;
+    height: 100%;
 }
 
 .editor .cm-scroller {
-  overflow: auto;
-  font-family: var(--font-mono);
+    overflow: auto;
+    font-family: var(--font-mono);
 }
 
 .editor-hint {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  padding: var(--spacing-sm) var(--spacing-md);
-  background-color: var(--color-bg-tertiary);
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: var(--spacing-sm) var(--spacing-md);
+    background-color: var(--color-bg-tertiary);
 }
 
 .editor-hint-text {
-  font-size: 11px;
-  color: var(--color-text-secondary);
-  font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--color-text-secondary);
+    font-family: var(--font-mono);
 }
 
 .editor-hint kbd {
-  display: inline-block;
-  padding: 2px 6px;
-  margin: 0 2px;
-  font-size: 10px;
-  font-family: var(--font-mono);
-  color: var(--color-text);
-  background-color: var(--color-bg);
-  border: 1px solid var(--color-border);
+    display: inline-block;
+    padding: 2px 6px;
+    margin: 0 2px;
+    font-size: 10px;
+    font-family: var(--font-mono);
+    color: var(--color-text);
+    background-color: var(--color-bg);
+    border: 1px solid var(--color-border);
 }
 
 .editor-container .cm-editor.cm-focused {
-  outline: none;
+    outline: none;
 }
 
 .cm-tooltip.cm-tooltip-autocomplete {
-  font-family: var(--font-mono);
-  font-size: 12px;
+    font-family: var(--font-mono);
+    font-size: 12px;
 }
 
 .cm-tooltip.cm-tooltip-autocomplete > ul {
-  max-height: 300px;
+    max-height: 300px;
 }
 
 .cm-tooltip.cm-tooltip-autocomplete > ul > li {
-  padding: 4px 8px;
+    padding: 4px 8px;
 }
 
 .cm-selectionBackground {
-  background-color: #d4e4f7 !important;
+    background-color: #d4e4f7 !important;
 }

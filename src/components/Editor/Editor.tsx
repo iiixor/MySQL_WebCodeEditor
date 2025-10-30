@@ -36,6 +36,16 @@ export const Editor: React.FC<EditorProps> = ({
   const viewRef = useRef<EditorView | null>(null)
   const [isReady, setIsReady] = useState(false)
 
+  // Store latest callbacks in refs to avoid recreating editor on callback changes
+  const onChangeRef = useRef(onChange)
+  const onExecuteRef = useRef(onExecute)
+
+  // Update refs when callbacks change
+  useEffect(() => {
+    onChangeRef.current = onChange
+    onExecuteRef.current = onExecute
+  }, [onChange, onExecute])
+
   useEffect(() => {
     if (!editorRef.current) return
 
@@ -45,8 +55,8 @@ export const Editor: React.FC<EditorProps> = ({
         key: 'Mod-Enter',
         run: (view) => {
           const query = view.state.doc.toString()
-          if (onExecute && query.trim()) {
-            onExecute(query)
+          if (onExecuteRef.current && query.trim()) {
+            onExecuteRef.current(query)
           }
           return true
         },
@@ -94,9 +104,9 @@ export const Editor: React.FC<EditorProps> = ({
           ],
         }),
         EditorView.updateListener.of((update) => {
-          if (update.docChanged && onChange) {
+          if (update.docChanged && onChangeRef.current) {
             const newValue = update.state.doc.toString()
-            onChange(newValue)
+            onChangeRef.current(newValue)
           }
         }),
         EditorState.readOnly.of(readOnly),

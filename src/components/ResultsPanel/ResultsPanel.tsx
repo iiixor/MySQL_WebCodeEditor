@@ -20,50 +20,83 @@ export const ResultsPanel: React.FC<ResultsPanelProps> = ({
   isLoading = false,
 }) => {
   const [viewMode, setViewMode] = useState<ViewMode>("table");
-  const [fontSize, setFontSize] = useState<number>(12);
+  const [tableFontSize, setTableFontSize] = useState<number>(12);
   const rawContentRef = useRef<HTMLPreElement>(null);
-  const tableContentRef = useRef<HTMLTableElement>(null);
+  const tableRefsArray = useRef<(HTMLTableElement | null)[]>([]);
   const containerRef = useRef<HTMLDivElement>(null);
+
+  // Reset viewMode to table when new result arrives
+  useEffect(() => {
+    if (result) {
+      setViewMode("table");
+    }
+  }, [result]);
 
   // Calculate adaptive font size based on content width
   useEffect(() => {
     const calculateFontSize = () => {
-      // Raw view always uses fixed 12px font size with horizontal scroll
+      // Skip calculation for raw view (uses fixed 12px)
       if (viewMode === "raw") {
-        setFontSize(12);
         return;
       }
 
       // Table view uses adaptive font sizing
-      const content = tableContentRef.current;
       const container = containerRef.current;
-      if (!content || !container) return;
+      if (!container) return;
 
-      // Get natural content width and available container width
-      const contentWidth = content.scrollWidth;
-      const containerWidth = container.clientWidth;
+      // Get all valid table refs
+      const tables = tableRefsArray.current.filter(
+        (table): table is HTMLTableElement => table !== null,
+      );
+      if (tables.length === 0) return;
 
-      // Font size range: min 6px, max 12px
+      // Font size range: min 4px, max 12px
       const MIN_FONT = 4;
       const MAX_FONT = 12;
 
-      if (contentWidth <= containerWidth) {
+      // Temporarily set white-space: nowrap for accurate width measurement
+      tables.forEach((table) => {
+        const cells = table.querySelectorAll("td, th");
+        cells.forEach((cell) => {
+          (cell as HTMLElement).style.whiteSpace = "nowrap";
+        });
+      });
+
+      // Measure maximum scrollWidth across all tables
+      const maxContentWidth = Math.max(
+        ...tables.map((table) => table.scrollWidth),
+      );
+      const containerWidth = container.clientWidth;
+
+      // Calculate optimal font size
+      let newFontSize: number;
+      if (maxContentWidth <= containerWidth) {
         // Content fits, use maximum font size
-        setFontSize(MAX_FONT);
+        newFontSize = MAX_FONT;
       } else {
         // Content doesn't fit, scale down proportionally
-        const ratio = containerWidth / contentWidth;
+        const ratio = containerWidth / maxContentWidth;
         const calculatedSize = MAX_FONT * ratio;
-        // Round to whole pixels to maintain clean rendering
-        const newFontSize = Math.round(
+        // Round to whole pixels and clamp to min/max range
+        newFontSize = Math.round(
           Math.max(MIN_FONT, Math.min(MAX_FONT, calculatedSize)),
         );
-        setFontSize(newFontSize);
       }
+
+      // Apply the calculated font size
+      setTableFontSize(newFontSize);
+
+      // Restore white-space: normal for word wrapping
+      tables.forEach((table) => {
+        const cells = table.querySelectorAll("td, th");
+        cells.forEach((cell) => {
+          (cell as HTMLElement).style.whiteSpace = "normal";
+        });
+      });
     };
 
     // Delay calculation to allow DOM to render
-    const timeoutId = setTimeout(calculateFontSize, 100);
+    const timeoutId = setTimeout(calculateFontSize, 150);
 
     // Recalculate on window resize
     const handleResize = () => calculateFontSize();
@@ -183,8 +216,12 @@ export const ResultsPanel: React.FC<ResultsPanelProps> = ({
                   <div className="results-table-wrapper">
                     <table
                       className="results-table"
-                      ref={blockIndex === 0 ? tableContentRef : null}
-                      style={{ fontSize: `${fontSize}px` }}
+                      ref={(el) => {
+                        tableRefsArray.current[blockIndex] = el;
+                      }}
+                      style={{
+                        fontSize: `${tableFontSize}px`,
+                      }}
                     >
                       <thead>
                         <tr>
