@@ -1,0 +1,124 @@
+/**
+ * Complete list of MySQL keywords, functions, and data types for autocomplete
+ */
+
+export const SQL_KEYWORDS = [
+  // DML (Data Manipulation Language)
+  'SELECT', 'INSERT', 'UPDATE', 'DELETE', 'REPLACE', 'MERGE',
+  'FROM', 'WHERE', 'HAVING', 'GROUP BY', 'ORDER BY', 'LIMIT', 'OFFSET',
+
+  // DDL (Data Definition Language)
+  'CREATE', 'ALTER', 'DROP', 'TRUNCATE', 'RENAME',
+  'CREATE TABLE', 'CREATE INDEX', 'CREATE VIEW', 'CREATE DATABASE',
+  'ALTER TABLE', 'DROP TABLE', 'DROP INDEX', 'DROP VIEW', 'DROP DATABASE',
+
+  // Joins
+  'JOIN', 'INNER JOIN', 'LEFT JOIN', 'RIGHT JOIN', 'FULL JOIN',
+  'CROSS JOIN', 'NATURAL JOIN', 'LEFT OUTER JOIN', 'RIGHT OUTER JOIN',
+
+  // Set Operations
+  'UNION', 'UNION ALL', 'INTERSECT', 'EXCEPT', 'MINUS',
+
+  // Subqueries & CTEs
+  'WITH', 'AS', 'EXISTS', 'IN', 'NOT IN', 'ANY', 'ALL', 'SOME',
+
+  // Clauses
+  'ON', 'USING', 'AND', 'OR', 'NOT', 'BETWEEN', 'LIKE', 'ILIKE', 'RLIKE',
+  'IS NULL', 'IS NOT NULL', 'DISTINCT', 'DISTINCTROW', 'ALL',
+
+  // Aggregates & Windows
+  'PARTITION BY', 'OVER', 'ROWS', 'RANGE', 'PRECEDING', 'FOLLOWING',
+  'UNBOUNDED', 'CURRENT ROW',
+
+  // Control Flow
+  'CASE', 'WHEN', 'THEN', 'ELSE', 'END', 'IF', 'IFNULL', 'NULLIF', 'COALESCE',
+
+  // Constraints
+  'PRIMARY KEY', 'FOREIGN KEY', 'UNIQUE', 'NOT NULL', 'CHECK', 'DEFAULT',
+  'AUTO_INCREMENT', 'REFERENCES', 'ON DELETE', 'ON UPDATE',
+  'CASCADE', 'SET NULL', 'NO ACTION', 'RESTRICT',
+
+  // Indexes
+  'INDEX', 'KEY', 'FULLTEXT', 'SPATIAL', 'UNIQUE INDEX',
+
+  // Show & Describe
+  'SHOW', 'DESCRIBE', 'DESC', 'EXPLAIN', 'SHOW TABLES', 'SHOW DATABASES',
+  'SHOW COLUMNS', 'SHOW INDEX', 'SHOW CREATE TABLE', 'SHOW VARIABLES',
+
+  // Other
+  'RETURNING', 'VALUES', 'SET', 'INTO', 'ASC', 'DESC', 'NULLS FIRST', 'NULLS LAST',
+]
+
+export const SQL_FUNCTIONS = [
+  // Aggregate Functions
+  'COUNT', 'SUM', 'AVG', 'MIN', 'MAX', 'STD', 'STDDEV', 'VARIANCE', 'VAR_POP', 'VAR_SAMP',
+  'GROUP_CONCAT', 'BIT_AND', 'BIT_OR', 'BIT_XOR',
+
+  // String Functions
+  'CONCAT', 'CONCAT_WS', 'SUBSTRING', 'SUBSTR', 'LEFT', 'RIGHT', 'LENGTH', 'CHAR_LENGTH',
+  'UPPER', 'LOWER', 'TRIM', 'LTRIM', 'RTRIM', 'REPLACE', 'REVERSE', 'REPEAT',
+  'LPAD', 'RPAD', 'LOCATE', 'POSITION', 'INSTR', 'STRCMP', 'SOUNDEX',
+  'SPACE', 'SUBSTRING_INDEX', 'ELT', 'FIELD', 'FIND_IN_SET', 'FORMAT',
+  'INSERT', 'LOAD_FILE', 'QUOTE', 'HEX', 'UNHEX',
+
+  // Numeric Functions
+  'ABS', 'CEIL', 'CEILING', 'FLOOR', 'ROUND', 'TRUNCATE', 'MOD', 'POW', 'POWER',
+  'SQRT', 'EXP', 'LN', 'LOG', 'LOG2', 'LOG10', 'PI', 'RAND', 'SIGN',
+  'SIN', 'COS', 'TAN', 'ASIN', 'ACOS', 'ATAN', 'ATAN2', 'DEGREES', 'RADIANS',
+
+  // Date & Time Functions
+  'NOW', 'CURDATE', 'CURTIME', 'CURRENT_DATE', 'CURRENT_TIME', 'CURRENT_TIMESTAMP',
+  'DATE', 'TIME', 'YEAR', 'MONTH', 'DAY', 'HOUR', 'MINUTE', 'SECOND',
+  'DATE_ADD', 'DATE_SUB', 'DATEDIFF', 'TIMEDIFF', 'TIMESTAMPDIFF', 'TIMESTAMPADD',
+  'DATE_FORMAT', 'TIME_FORMAT', 'STR_TO_DATE', 'FROM_UNIXTIME', 'UNIX_TIMESTAMP',
+  'DAYNAME', 'MONTHNAME', 'DAYOFWEEK', 'DAYOFMONTH', 'DAYOFYEAR', 'WEEK', 'WEEKDAY',
+  'QUARTER', 'LAST_DAY', 'EXTRACT', 'MAKEDATE', 'MAKETIME', 'PERIOD_ADD', 'PERIOD_DIFF',
+
+  // Type Conversion
+  'CAST', 'CONVERT', 'BINARY',
+
+  // Conditional Functions
+  'IF', 'IFNULL', 'NULLIF', 'COALESCE', 'GREATEST', 'LEAST',
+
+  // JSON Functions (MySQL 5.7+)
+  'JSON_ARRAY', 'JSON_OBJECT', 'JSON_EXTRACT', 'JSON_UNQUOTE', 'JSON_SET',
+  'JSON_INSERT', 'JSON_REPLACE', 'JSON_REMOVE', 'JSON_CONTAINS', 'JSON_KEYS',
+  'JSON_SEARCH', 'JSON_VALID', 'JSON_TYPE', 'JSON_LENGTH', 'JSON_DEPTH',
+
+  // Encryption & Hash
+  'MD5', 'SHA1', 'SHA2', 'AES_ENCRYPT', 'AES_DECRYPT', 'ENCODE', 'DECODE',
+  'ENCRYPT', 'PASSWORD', 'OLD_PASSWORD',
+
+  // Other Functions
+  'DATABASE', 'USER', 'VERSION', 'CONNECTION_ID', 'LAST_INSERT_ID',
+  'ROW_COUNT', 'FOUND_ROWS', 'UUID', 'UUID_SHORT', 'CHARSET', 'COLLATION',
+]
+
+export const SQL_DATA_TYPES = [
+  // Numeric Types
+  'INT', 'INTEGER', 'TINYINT', 'SMALLINT', 'MEDIUMINT', 'BIGINT',
+  'DECIMAL', 'NUMERIC', 'FLOAT', 'DOUBLE', 'REAL', 'BIT', 'BOOLEAN', 'BOOL',
+
+  // String Types
+  'CHAR', 'VARCHAR', 'TEXT', 'TINYTEXT', 'MEDIUMTEXT', 'LONGTEXT',
+  'BINARY', 'VARBINARY', 'BLOB', 'TINYBLOB', 'MEDIUMBLOB', 'LONGBLOB',
+  'ENUM', 'SET',
+
+  // Date & Time Types
+  'DATE', 'TIME', 'DATETIME', 'TIMESTAMP', 'YEAR',
+
+  // Other Types
+  'JSON', 'GEOMETRY', 'POINT', 'LINESTRING', 'POLYGON',
+  'MULTIPOINT', 'MULTILINESTRING', 'MULTIPOLYGON', 'GEOMETRYCOLLECTION',
+]
+
+/**
+ * Get all SQL completions
+ */
+export function getAllSQLCompletions(): string[] {
+  return [
+    ...SQL_KEYWORDS,
+    ...SQL_FUNCTIONS,
+    ...SQL_DATA_TYPES,
+  ]
+}
