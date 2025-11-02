@@ -53,6 +53,8 @@
 /* Init tab (always blue border) */
 .tab--init {
     border-color: var(--color-accent) !important;
+    color: var(--color-accent);
+    font-weight: 500;
 }
 
 /* Tab title */
@@ -66,9 +68,12 @@
 /* Dirty indicator (dot) */
 .tab__dirty-indicator {
     color: var(--color-accent);
-    font-size: 16px;
+    font-size: 12px;
+    font-weight: 600;
     line-height: 1;
     flex-shrink: 0;
+    align-items: center;
+    display: flex;
 }
 
 /* Close button */
@@ -76,8 +81,8 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 16px;
-    height: 16px;
+    /*width: 16px;*/
+    height: 18px;
     padding: 0;
     font-size: 18px;
     line-height: 1;

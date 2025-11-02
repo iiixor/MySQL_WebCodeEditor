@@ -54,6 +54,7 @@
 .cm-tooltip.cm-tooltip-autocomplete {
     font-family: var(--font-mono);
     font-size: 12px;
+    border-radius: 0px;
 }
 
 .cm-tooltip.cm-tooltip-autocomplete > ul {

@@ -87,11 +87,17 @@
 .btn-primary {
     background-color: var(--color-text);
     color: var(--color-bg);
-    border-color: var(--color-text-secondary);
+    border-color: var(--color-text);
+    transition:
+        color 0.15s ease,
+        background-color 0.15s ease,
+        border-color 0.15s ease;
 }
 
 .btn-primary:hover {
-    background-color: var(--color-text-secondary);
+    background-color: var(--color-bg-tertiary);
+    color: var(--color-text);
+    border-color: var(--color-text);
 }
 
 .btn-primary:active {
