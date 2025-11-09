@@ -120,6 +120,8 @@ export async function executeQuery(
   try {
     // Construct full API URL
     const apiUrl = `${settings.apiUrl}/api/v1/execute`
+    console.log('[executeQuery] Settings:', settings)
+    console.log('[executeQuery] API URL:', apiUrl)
 
     // Prepare request body
     const requestBody: BackendRequest = {
@@ -241,6 +243,9 @@ export async function executeQuery(
  */
 export async function testConnection(settings: ServerSettings): Promise<boolean> {
   try {
+    console.log('[testConnection] Settings:', settings)
+    console.log('[testConnection] API URL:', `${settings.apiUrl}/api/v1/execute`)
+
     const controller = new AbortController()
     const timeoutId = setTimeout(() => controller.abort(), 5000)
 

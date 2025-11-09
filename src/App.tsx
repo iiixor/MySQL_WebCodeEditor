@@ -31,7 +31,9 @@ function App() {
   const [isExecuting, setIsExecuting] = useState(false)
   const [isSettingsOpen, setIsSettingsOpen] = useState(false)
   const [serverSettings, setServerSettings] = useState<ServerSettings>(() => {
-    return loadFromLocalStorage<ServerSettings>(STORAGE_KEYS.SERVER_SETTINGS) || DEFAULT_SERVER_SETTINGS
+    const loaded = loadFromLocalStorage<ServerSettings>(STORAGE_KEYS.SERVER_SETTINGS) || DEFAULT_SERVER_SETTINGS
+    console.log('[App] Initial serverSettings loaded:', loaded)
+    return loaded
   })
 
   // Get active tab
@@ -48,6 +50,7 @@ function App() {
 
   // Save settings to localStorage when they change
   useEffect(() => {
+    console.log('[App] Saving serverSettings to localStorage:', serverSettings)
     saveToLocalStorage(STORAGE_KEYS.SERVER_SETTINGS, serverSettings)
   }, [serverSettings])
 
@@ -157,6 +160,7 @@ function App() {
   }, [activeTabId, serverSettings, tabs])
 
   const handleSaveSettings = (settings: ServerSettings) => {
+    console.log('[App] handleSaveSettings called with:', settings)
     setServerSettings(settings)
   }
 

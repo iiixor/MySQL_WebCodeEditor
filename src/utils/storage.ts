@@ -4,7 +4,9 @@
 export function saveToLocalStorage<T>(key: string, value: T): void {
   try {
     const serialized = JSON.stringify(value)
+    console.log(`[storage] Saving to localStorage - key: ${key}, value:`, value)
     localStorage.setItem(key, serialized)
+    console.log(`[storage] Saved successfully`)
   } catch (error) {
     console.error(`Error saving to localStorage (key: ${key}):`, error)
   }
@@ -16,10 +18,14 @@ export function saveToLocalStorage<T>(key: string, value: T): void {
 export function loadFromLocalStorage<T>(key: string): T | null {
   try {
     const serialized = localStorage.getItem(key)
+    console.log(`[storage] Loading from localStorage - key: ${key}, raw value:`, serialized)
     if (serialized === null) {
+      console.log(`[storage] No value found for key: ${key}`)
       return null
     }
-    return JSON.parse(serialized) as T
+    const parsed = JSON.parse(serialized) as T
+    console.log(`[storage] Loaded and parsed:`, parsed)
+    return parsed
   } catch (error) {
     console.error(`Error loading from localStorage (key: ${key}):`, error)
     return null
